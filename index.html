@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Rasya ✨ roti & boba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&family=Pacifico&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(160deg, #ffe0ef 0%, #ffd6f0 25%, #ffe8f8 50%, #ffedf5 75%, #fff0f6 100%);
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* floating roti & boba background */
+        .floating-bg {
+            position: fixed;
+            font-size: 4rem;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+            transform: rotate(-8deg);
+        }
+
+        .fb1 {
+            top: 6%;
+            left: 3%;
+            transform: rotate(-12deg);
+            font-size: 5rem;
+        }
+
+        .fb2 {
+            bottom: 8%;
+            right: 2%;
+            transform: rotate(16deg);
+            font-size: 5.6rem;
+        }
+
+        .fb3 {
+            top: 28%;
+            right: 4%;
+            transform: rotate(6deg);
+            font-size: 4.4rem;
+        }
+
+        .fb4 {
+            bottom: 22%;
+            left: 3%;
+            transform: rotate(-10deg);
+            font-size: 5.2rem;
+        }
+
+        .fb5 {
+            top: 55%;
+            left: 6%;
+            transform: rotate(4deg);
+            font-size: 3.8rem;
+        }
+
+        .fb6 {
+            top: 12%;
+            right: 10%;
+            transform: rotate(-6deg);
+            font-size: 3.2rem;
+        }
+
+        .card {
+            max-width: 780px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 64px 64px 48px 48px;
+            padding: 42px 32px 48px;
+            box-shadow: 0 30px 56px rgba(220, 60, 120, 0.12), 0 2px 0 rgba(255, 255, 255, 0.9) inset;
+            border: 2px solid #ffb3d1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: scale(1.005);
+        }
+
+        /* header emoji */
+        .header-emoji {
+            font-size: 3.8rem;
+            letter-spacing: 10px;
+            line-height: 1.2;
+            filter: drop-shadow(0 10px 14px rgba(190, 100, 60, 0.25));
+            margin-bottom: 4px;
+        }
+
+        .nama-besar {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            font-weight: 400;
+            background: linear-gradient(135deg, #e8357a 0%, #ff6faa 50%, #c55fe8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 4px 12px rgba(220, 60, 120, 0.2));
+            letter-spacing: 4px;
+            margin-top: -6px;
+            line-height: 1.1;
+        }
+
+        .sub-nama {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #bf4a80;
+            background: rgba(255, 255, 255, 0.6);
+            display: inline-block;
+            padding: 8px 32px;
+            border-radius: 80px;
+            margin-top: 4px;
+            letter-spacing: 2px;
+            border: 1.5px dashed #ffb3d1;
+            box-shadow: 0 4px 12px rgba(220, 60, 120, 0.10);
+            backdrop-filter: blur(6px);
+        }
+
+        /* kutipan favorit Rasya */
+        .kutipan {
+            background: rgba(255, 240, 248, 0.80);
+            border-radius: 50px 50px 50px 10px;
+            padding: 28px 20px 24px;
+            margin: 28px 0 22px;
+            box-shadow: 0 8px 0 #ffb3d1, 0 18px 34px rgba(220, 60, 120, 0.10);
+            border: 2px solid #ffb3d1;
+            position: relative;
+        }
+
+        .kutipan p {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #5a2040;
+            line-height: 1.7;
+        }
+
+        .kutipan .emoji-besar {
+            font-size: 2.6rem;
+            letter-spacing: 5px;
+        }
+
+        .brown-sugar-badge {
+            background: linear-gradient(135deg, #e8357a 0%, #ff6faa 50%, #c55fe8 100%);
+            color: #fff;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 14px 0 6px;
+            box-shadow: 0 5px 0 #b8256a;
+            letter-spacing: 2px;
+        }
+
+        .kutipan .row-emoji {
+            font-size: 2.4rem;
+            letter-spacing: 10px;
+            margin-top: 8px;
+        }
+
+        /* hobi joging + semangat */
+        .grid-hobi {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 18px 28px;
+            margin: 28px 0 20px;
+        }
+
+        .hobi-item {
+            background: rgba(243, 232, 255, 0.80);
+            padding: 14px 28px;
+            border-radius: 80px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #5a2040;
+            box-shadow: 0 6px 0 #dbb3f5, 0 8px 24px rgba(180, 60, 120, 0.12);
+            border: 2px solid #dbb3f5;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.15s;
+        }
+
+        .hobi-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 0 #c084f5, 0 14px 32px rgba(180, 60, 180, 0.2);
+        }
+
+        .hobi-item span {
+            font-size: 2.2rem;
+        }
+
+        .tagline-joging {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #c45080;
+            background: rgba(255, 179, 209, 0.25);
+            padding: 12px 20px;
+            border-radius: 120px;
+            margin: 16px 0 22px;
+            border: 2px dashed #ffb3d1;
+            letter-spacing: 2px;
+        }
+
+        /* === DUA TOMBOL SAYANG / GAK SAYANG === */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem 3rem;
+            margin: 26px 0 12px;
+            position: relative;
+            min-height: 100px;
+        }
+
+        .btn {
+            border: none;
+            padding: 1rem 2.8rem;
+            border-radius: 120px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #5a2040;
+            box-shadow: 0 10px 0 #ffb3d1, 0 8px 24px rgba(220, 60, 120, 0.20);
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 2px solid #ffd6f0;
+            letter-spacing: 2px;
+            min-width: 160px;
+            touch-action: manipulation;
+            background: rgba(255, 240, 248, 0.80);
+        }
+
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 4px 0 #ff6faa;
+        }
+
+        .btn-sayang {
+            background: linear-gradient(135deg, #ff6faa 0%, #e8357a 100%);
+            box-shadow: 0 10px 0 #b8256a, 0 8px 24px rgba(220, 40, 100, 0.30);
+            border-color: #ffb3d1;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .btn-sayang:hover {
+            background: linear-gradient(135deg, #ff5a9e 0%, #d42870 100%);
+            transform: scale(1.04);
+            box-shadow: 0 12px 0 #9e1f5e, 0 10px 32px rgba(220, 40, 100, 0.40);
+        }
+
+        .btn-ga-sayang {
+            background: rgba(220, 240, 255, 0.80);
+            box-shadow: 0 10px 0 #a8d8ff, 0 8px 24px rgba(60, 100, 180, 0.15);
+            border-color: #a8d8ff;
+            color: #1d3a5a;
+            position: relative;
+            transition: left 0.12s cubic-bezier(0.2, 0.9, 0.3, 1.2), top 0.12s cubic-bezier(0.2, 0.9, 0.3, 1.2), transform 0.08s;
+        }
+
+        .btn-ga-sayang:hover {
+            background: rgba(200, 228, 255, 0.90);
+            transform: scale(0.98);
+        }
+
+        .btn-ga-sayang[data-flee] {
+            transition: left 0.12s cubic-bezier(0.2, 0.9, 0.3, 1.2), top 0.12s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+        }
+
+        .btn-ga-sayang:disabled {
+            opacity: 0.6;
+            filter: grayscale(0.3);
+            transform: scale(0.94);
+            pointer-events: none;
+            box-shadow: 0 4px 0 #6f859b;
+            transition: 0.15s;
+        }
+
+        .heart-message {
+            font-size: 1.8rem;
+            margin-top: 14px;
+            background: rgba(255, 179, 209, 0.4);
+            padding: 0.7rem 2rem;
+            border-radius: 80px;
+            display: inline-block;
+            border: 2px solid #ffb3d1;
+            box-shadow: 0 5px 0 #ff6faa;
+            color: #5a2040;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* link ke halaman kata-kata */
+        .btn-kata {
+            background: #ff9f7c;
+            border: none;
+            border-radius: 120px;
+            padding: 18px 34px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #3f2317;
+            box-shadow: 0 10px 0 #9b5d41, 0 10px 30px rgba(200, 100, 50, 0.3);
+            transition: 0.08s linear;
+            cursor: pointer;
+            border: 2px solid #ffe5d3;
+            margin: 20px 0 8px;
+            display: inline-block;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .btn-kata:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #8b4f36;
+        }
+
+        .footer-badge {
+            margin-top: 24px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #c45080;
+            background: rgba(255, 255, 255, 0.6);
+            display: inline-block;
+            padding: 6px 32px;
+            border-radius: 40px;
+            letter-spacing: 2px;
+            border: 1.5px dashed #ffb3d1;
+            backdrop-filter: blur(6px);
+        }
+
+        /* =============================================
+           RESPONSIVE — LAPTOP (max 1024px)
+        ============================================= */
+        @media (max-width: 1024px) {
+            .card {
+                max-width: 680px;
+                padding: 36px 28px 42px;
+            }
+
+            .nama-besar {
+                font-size: 3.6rem;
+            }
+
+            .loading-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* =============================================
+           RESPONSIVE — TABLET (max 768px)
+        ============================================= */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            .card {
+                max-width: 100%;
+                border-radius: 48px 48px 36px 36px;
+                padding: 32px 22px 36px;
+            }
+
+            .header-emoji {
+                font-size: 3rem;
+                letter-spacing: 6px;
+            }
+
+            .nama-besar {
+                font-size: 3rem;
+            }
+
+            .sub-nama {
+                font-size: 1rem;
+                padding: 7px 22px;
+                letter-spacing: 1px;
+            }
+
+            .kutipan {
+                padding: 22px 16px 20px;
+                border-radius: 36px 36px 36px 8px;
+            }
+
+            .kutipan p {
+                font-size: 1.25rem;
+            }
+
+            .brown-sugar-badge {
+                font-size: 1.2rem;
+                padding: 5px 18px;
+            }
+
+            .grid-hobi {
+                gap: 14px 20px;
+            }
+
+            .hobi-item {
+                font-size: 1.2rem;
+                padding: 12px 22px;
+            }
+
+            .tagline-joging {
+                font-size: 1.1rem;
+                padding: 10px 16px;
+            }
+
+            .btn {
+                font-size: 1.7rem;
+                padding: 0.85rem 2.2rem;
+                min-width: 140px;
+            }
+
+            .button-group {
+                gap: 1.5rem 2rem;
+                min-height: 90px;
+            }
+
+            /* loading screen tablet */
+            .loading-title {
+                font-size: 1.6rem;
+                letter-spacing: 2px;
+            }
+
+            .asya-text {
+                font-size: 2rem;
+                letter-spacing: 6px;
+            }
+
+            .heart-big {
+                font-size: 5.5rem;
+            }
+
+            .orbit-hearts {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* =============================================
+           RESPONSIVE — MOBILE (max 480px)
+        ============================================= */
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+                align-items: flex-start;
+                padding-top: 20px;
+            }
+
+            .card {
+                border-radius: 36px 36px 28px 28px;
+                padding: 26px 16px 30px;
+            }
+
+            .header-emoji {
+                font-size: 2.4rem;
+                letter-spacing: 4px;
+            }
+
+            .nama-besar {
+                font-size: 2.4rem;
+                letter-spacing: 2px;
+            }
+
+            .sub-nama {
+                font-size: 0.9rem;
+                padding: 6px 18px;
+                letter-spacing: 1px;
+            }
+
+            .kutipan {
+                padding: 18px 14px 16px;
+                border-radius: 28px 28px 28px 6px;
+                margin: 20px 0 18px;
+            }
+
+            .kutipan p {
+                font-size: 1.1rem;
+                line-height: 1.6;
+            }
+
+            .kutipan .emoji-besar {
+                font-size: 2rem;
+            }
+
+            .brown-sugar-badge {
+                font-size: 1.05rem;
+                padding: 5px 14px;
+                letter-spacing: 1px;
+            }
+
+            .kutipan .row-emoji {
+                font-size: 1.8rem;
+                letter-spacing: 5px;
+            }
+
+            .grid-hobi {
+                gap: 10px 14px;
+                margin: 20px 0 16px;
+            }
+
+            .hobi-item {
+                font-size: 1rem;
+                padding: 9px 16px;
+                gap: 8px;
+            }
+
+            .hobi-item span {
+                font-size: 1.7rem;
+            }
+
+            .tagline-joging {
+                font-size: 0.95rem;
+                padding: 9px 14px;
+                letter-spacing: 1px;
+            }
+
+            .button-group {
+                gap: 1rem;
+                min-height: 80px;
+                flex-direction: row;
+            }
+
+            .btn {
+                font-size: 1.35rem;
+                padding: 0.75rem 1.6rem;
+                min-width: 120px;
+                letter-spacing: 1px;
+            }
+
+            .footer-badge {
+                font-size: 0.9rem;
+                padding: 5px 20px;
+                letter-spacing: 1px;
+            }
+
+            /* floating decor smaller on mobile */
+            .floating-bg {
+                opacity: 0.10;
+                font-size: 2.8rem;
+            }
+
+            /* loading screen mobile */
+            #loading-screen {
+                padding: 20px;
+            }
+
+            .loading-title {
+                font-size: 1.3rem;
+                letter-spacing: 2px;
+                padding: 0 10px;
+                text-align: center;
+            }
+
+            .asya-text {
+                font-size: 1.7rem;
+                letter-spacing: 6px;
+            }
+
+            .heart-big {
+                font-size: 4.5rem;
+            }
+
+            .orbit-hearts {
+                width: 120px;
+                height: 120px;
+            }
+
+            .emot-row {
+                gap: 8px;
+                font-size: 2rem;
+            }
+
+            .loading-dots span {
+                width: 10px;
+                height: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- floating decor -->
+    <div class="floating-bg fb1">🍞🥖</div>
+    <div class="floating-bg fb2">🧋✨</div>
+    <div class="floating-bg fb3">🍩🥐</div>
+    <div class="floating-bg fb4">🧋🎀</div>
+    <div class="floating-bg fb5">🍞💕</div>
+    <div class="floating-bg fb6">🥐🧋</div>
+
+    <div class="card">
+
+        <!-- header -->
+        <div class="header-emoji">
+            🥐🍞🧋🍩🎀
+        </div>
+        <div class="nama-besar">
+            Rasya ✨
+        </div>
+        <div class="sub-nama">
+            ♡ roti manis & boba lover ♡
+        </div>
+
+        <!-- kutipan favorit Rasya -->
+        <div class="kutipan">
+            <p>
+                <span class="emoji-besar">😋</span><br />
+                "AKUUUU SUKAAA ROTIIIIII ,<br />
+                YANG MANIS MANISSSSS YIPIIIII....<br />
+                <span class="emoji-besar">😋😋😋😋😋</span>
+            </p>
+            <div class="brown-sugar-badge">
+                🧋 BROWN SUGAR BOBA MILK 🧋
+            </div>
+            <div class="row-emoji">
+                🥳🥳🥳🥳🥳🥳🎀🎀🎀🎀🎀🎀
+            </div>
+        </div>
+
+        <!-- hobi jogging + semangat -->
+        <div class="grid-hobi">
+            <div class="hobi-item">
+                <span>🏃‍♀️</span> Joging
+            </div>
+            <div class="hobi-item">
+                <span>🔥</span> Semangat!
+            </div>
+            <div class="hobi-item">
+                <span>💪</span> Aktif
+            </div>
+        </div>
+
+        <div class="tagline-joging">
+            Cemunguuutt teruss yachh my bububbssssss tercintahhh💞💞💕💕💕💘💝💝💝💝💝💝💘💘💖
+        </div>
+
+        <!-- === DUA TOMBOL SAYANG / GAK SAYANG === -->
+        <div class="button-group" id="buttonGroup">
+            <a href="kata-kata.html" class="btn btn-sayang" id="sayangBtn">💕 Sayang</a>
+            <button class="btn btn-ga-sayang" id="gaSayangBtn" data-flee="true">💔 Gak Sayang</button>
+        </div>
+
+        <!-- pesan setelah klik sayang -->
+        <div id="responseMessage" class="heart-message" style="display: none;">
+            💞 Rasya sayang banget! 💞
+        </div>
+
+        <div class="footer-badge">
+            💖 selalu suka roti & boba 💖
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            const sayangBtn = document.getElementById('sayangBtn');
+            const gaSayangBtn = document.getElementById('gaSayangBtn');
+            const responseDiv = document.getElementById('responseMessage');
+            const buttonGroup = document.getElementById('buttonGroup');
+
+            let isLocked = false;
+
+            // fungsi kabur (pindah acak dalam container)
+            function fleeGaSayang() {
+                if (isLocked) return;
+                if (!gaSayangBtn) return;
+                const container = buttonGroup;
+                if (!container) return;
+
+                const containerRect = container.getBoundingClientRect();
+                const btnWidth = gaSayangBtn.offsetWidth;
+                const btnHeight = gaSayangBtn.offsetHeight;
+
+                const pad = 12;
+                const maxX = container.clientWidth - btnWidth - pad;
+                const maxY = container.clientHeight - btnHeight - pad;
+
+                if (maxX < 0 || maxY < 0) {
+                    gaSayangBtn.style.left = '0px';
+                    gaSayangBtn.style.top = '0px';
+                    return;
+                }
+
+                let randomX = Math.floor(Math.random() * (maxX - 10 + 1)) + 10;
+                let randomY = Math.floor(Math.random() * (maxY - 10 + 1)) + 10;
+                randomX = Math.min(randomX, maxX);
+                randomY = Math.min(randomY, maxY);
+
+                gaSayangBtn.style.position = 'relative';
+                gaSayangBtn.style.left = randomX + 'px';
+                gaSayangBtn.style.top = randomY + 'px';
+                gaSayangBtn.style.margin = '0';
+            }
+
+            function lockGaSayang() {
+                if (isLocked) return;
+                isLocked = true;
+                gaSayangBtn.disabled = true;
+                gaSayangBtn.style.position = 'relative';
+                gaSayangBtn.style.left = '0px';
+                gaSayangBtn.style.top = '0px';
+                gaSayangBtn.style.transition = 'none';
+                gaSayangBtn.style.opacity = '0.7';
+                gaSayangBtn.style.filter = 'grayscale(0.3)';
+                gaSayangBtn.style.transform = 'scale(0.94)';
+                gaSayangBtn.style.pointerEvents = 'none';
+                gaSayangBtn.innerHTML = '💔 Gak Sayang (dikunci)';
+            }
+
+            // tombol gak sayang: kabur saat diklik
+            gaSayangBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (isLocked) return;
+                fleeGaSayang();
+                gaSayangBtn.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    if (!isLocked) gaSayangBtn.style.transform = 'scale(1)';
+                }, 80);
+                setTimeout(() => {
+                    if (!isLocked) fleeGaSayang();
+                }, 150);
+            });
+
+            // kabur saat mouse mendekat
+            gaSayangBtn.addEventListener('mouseenter', function (e) {
+                if (isLocked) return;
+                fleeGaSayang();
+                gaSayangBtn.style.transition = 'left 0.08s cubic-bezier(0.2, 0.9, 0.3, 1.2), top 0.08s cubic-bezier(0.2, 0.9, 0.3, 1.2)';
+            });
+
+            // sentuhan mobile
+            gaSayangBtn.addEventListener('touchstart', function (e) {
+                if (isLocked) return;
+                fleeGaSayang();
+                e.preventDefault();
+            }, { passive: false });
+
+            // inisialisasi posisi
+            gaSayangBtn.style.position = 'relative';
+            gaSayangBtn.style.left = '0px';
+            gaSayangBtn.style.top = '0px';
+            gaSayangBtn.style.margin = '0';
+            gaSayangBtn.style.display = 'inline-flex';
+
+            // reset posisi saat resize
+            window.addEventListener('resize', function () {
+                if (!isLocked) {
+                    gaSayangBtn.style.left = '0px';
+                    gaSayangBtn.style.top = '0px';
+                    setTimeout(() => {
+                        if (!isLocked) fleeGaSayang();
+                    }, 30);
+                }
+            });
+
+            // fallback: jika tombol gak sayang dihover tapi belum diklik, tetap kabur
+            console.log('💖 Halaman index untuk Rasya siap! Tombol Gak Sayang akan kabur 😉');
+        })();
+    </script>
+
+</body>
+
+</html>

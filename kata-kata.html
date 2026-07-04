@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kata-kata Buat Asya 💌</title>
+    <meta name="description" content="Halaman kata-kata manis buat Bubub Asya tercinta 💖" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(160deg, #ffe0ef 0%, #ffd6f0 25%, #ffe8f8 50%, #ffedf5 75%, #fff0f6 100%);
+            overflow-x: hidden;
+        }
+
+        /* ===== FLOATING BG HEARTS ===== */
+        .fheart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+            font-size: 2rem;
+            opacity: 0;
+            animation: fheartRise linear infinite;
+        }
+
+        @keyframes fheartRise {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(-15deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.5;
+            }
+
+            80% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-100px) scale(1.2) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            padding: 60px 20px 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-back {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #c45080;
+            background: rgba(255, 255, 255, 0.75);
+            border: 2px solid #ffb3d1;
+            border-radius: 50px;
+            padding: 8px 22px;
+            backdrop-filter: blur(8px);
+            margin-bottom: 24px;
+            transition: 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .header-back:hover {
+            background: #ffcde3;
+            transform: translateY(-2px);
+        }
+
+        .page-crown {
+            font-size: 4rem;
+            animation: crownBounce 2s ease-in-out infinite;
+            display: block;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 4px 12px rgba(220, 60, 120, 0.35));
+        }
+
+        @keyframes crownBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(5deg);
+            }
+        }
+
+        .page-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.2rem;
+            background: linear-gradient(135deg, #e8357a 0%, #ff6faa 50%, #c55fe8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 4px 12px rgba(220, 60, 120, 0.2));
+            line-height: 1.2;
+        }
+
+        .page-sub {
+            margin-top: 10px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #bf4a80;
+            letter-spacing: 3px;
+            background: rgba(255, 255, 255, 0.6);
+            display: inline-block;
+            padding: 6px 28px;
+            border-radius: 60px;
+            border: 1.5px dashed #ffb3d1;
+            backdrop-filter: blur(6px);
+        }
+
+        .emot-header {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 2.2rem;
+            margin-top: 14px;
+        }
+
+        .emot-header span {
+            display: inline-block;
+            animation: emBounce 0.9s ease-in-out infinite;
+        }
+
+        .emot-header span:nth-child(1) {
+            animation-delay: 0.0s;
+        }
+
+        .emot-header span:nth-child(2) {
+            animation-delay: 0.12s;
+        }
+
+        .emot-header span:nth-child(3) {
+            animation-delay: 0.24s;
+        }
+
+        .emot-header span:nth-child(4) {
+            animation-delay: 0.36s;
+        }
+
+        .emot-header span:nth-child(5) {
+            animation-delay: 0.48s;
+        }
+
+        .emot-header span:nth-child(6) {
+            animation-delay: 0.60s;
+        }
+
+        @keyframes emBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-8px) scale(1.15);
+            }
+        }
+
+        .divider {
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 6px;
+            opacity: 0.5;
+            margin: 10px 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .heart-ribbon {
+            text-align: center;
+            font-size: 1.6rem;
+            letter-spacing: 4px;
+            margin: 0 0 40px;
+            animation: ribbonPulse 1.5s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes ribbonPulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+        }
+
+        /* ===== QUOTES GRID ===== */
+        .quotes-grid {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== QUOTE CARD ===== */
+        .q-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            border-radius: 30px;
+            padding: 28px 24px 24px;
+            border: 2px solid rgba(255, 179, 209, 0.6);
+            box-shadow: 0 8px 32px rgba(220, 60, 120, 0.10), 0 2px 0 rgba(255, 255, 255, 0.9) inset;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.25s ease;
+        }
+
+        .q-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .q-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .q-card:hover {
+            transform: translateY(-6px) scale(1.02) !important;
+            box-shadow: 0 18px 50px rgba(220, 60, 120, 0.2), 0 2px 0 rgba(255, 255, 255, 0.9) inset;
+        }
+
+        .q-card.pink {
+            border-color: #ffb3d1;
+            background: rgba(255, 240, 248, 0.80);
+        }
+
+        .q-card.pink::before {
+            background: #ff6faa;
+        }
+
+        .q-card.purple {
+            border-color: #dbb3f5;
+            background: rgba(243, 232, 255, 0.80);
+        }
+
+        .q-card.purple::before {
+            background: #c084f5;
+        }
+
+        .q-card.peach {
+            border-color: #ffcba4;
+            background: rgba(255, 240, 228, 0.80);
+        }
+
+        .q-card.peach::before {
+            background: #ff9f6a;
+        }
+
+        .q-card.mint {
+            border-color: #a8f0d8;
+            background: rgba(220, 255, 244, 0.80);
+        }
+
+        .q-card.mint::before {
+            background: #4dd9a6;
+        }
+
+        .q-card.sky {
+            border-color: #a8d8ff;
+            background: rgba(220, 240, 255, 0.80);
+        }
+
+        .q-card.sky::before {
+            background: #60b4ff;
+        }
+
+        .q-card.gold {
+            border-color: #ffe099;
+            background: rgba(255, 252, 220, 0.80);
+        }
+
+        .q-card.gold::before {
+            background: #ffd542;
+        }
+
+        .q-card.special {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(255, 179, 209, 0.5) 0%, rgba(243, 232, 255, 0.5) 50%, rgba(255, 240, 228, 0.5) 100%);
+            border: 2px solid #ffb3d1;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .q-card.special .q-text {
+            font-size: 1.35rem;
+            color: #4a1a32;
+            line-height: 1.8;
+        }
+
+        .q-card.special .q-emoji {
+            font-size: 4rem;
+        }
+
+        .q-emoji {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 12px;
+            animation: cardEmoji 2.5s ease-in-out infinite;
+        }
+
+        @keyframes cardEmoji {
+
+            0%,
+            100% {
+                transform: rotate(-6deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(6deg) scale(1.12);
+            }
+        }
+
+        .q-number {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-family: 'Pacifico', cursive;
+            font-size: 2.4rem;
+            opacity: 0.08;
+            color: #e8357a;
+            pointer-events: none;
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #5a2040;
+            line-height: 1.7;
+            word-break: break-word;
+        }
+
+        .q-text .hl {
+            background: linear-gradient(120deg, #ffb3d1 0%, #ffd6f0 100%);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-weight: 700;
+            color: #c43070;
+        }
+
+        .q-footer {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #c45080;
+            letter-spacing: 1px;
+        }
+
+        .q-footer.center {
+            justify-content: center;
+            margin-top: 18px;
+            font-size: 1rem;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ff6faa;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px 20px 50px;
+        }
+
+        .footer-heart {
+            font-size: 1rem;
+            color: #bf4a80;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: rgba(255, 255, 255, 0.65);
+            display: inline-block;
+            padding: 10px 32px;
+            border-radius: 60px;
+            border: 1.5px solid #ffb3d1;
+            backdrop-filter: blur(8px);
+        }
+
+        .footer-heart .hp {
+            animation: heartPop 1.2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartPop {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.4);
+            }
+        }
+
+        /* =============================================
+           RESPONSIVE — LAPTOP (max 1024px)
+        ============================================= */
+        @media (max-width: 1024px) {
+            .quotes-grid {
+                max-width: 720px;
+                padding: 0 16px 60px;
+            }
+
+            .page-title {
+                font-size: 2.8rem;
+            }
+
+            .story-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* =============================================
+           RESPONSIVE — TABLET (max 768px)
+        ============================================= */
+        @media (max-width: 768px) {
+            header {
+                padding: 40px 16px 20px;
+            }
+
+            .page-title {
+                font-size: 2.4rem;
+            }
+
+            .page-sub {
+                font-size: 1rem;
+                padding: 5px 20px;
+                letter-spacing: 2px;
+            }
+
+            .page-crown {
+                font-size: 3.2rem;
+            }
+
+            .emot-header {
+                font-size: 1.9rem;
+                gap: 8px;
+            }
+
+            .heart-ribbon {
+                font-size: 1.3rem;
+                letter-spacing: 2px;
+                margin-bottom: 28px;
+            }
+
+            .quotes-grid {
+                max-width: 100%;
+                padding: 0 14px 60px;
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 18px;
+            }
+
+            .q-card {
+                padding: 22px 18px 20px;
+                border-radius: 24px;
+            }
+
+            .q-card.special {
+                padding: 30px 22px;
+            }
+
+            .q-card.special .q-text {
+                font-size: 1.2rem;
+            }
+
+            .q-text {
+                font-size: 1rem;
+            }
+
+            .q-emoji {
+                font-size: 2.4rem;
+            }
+
+            .q-card.special .q-emoji {
+                font-size: 3.2rem;
+            }
+
+            .q-card.story-box {
+                padding: 28px 24px;
+            }
+
+            .story-title {
+                font-size: 1.9rem;
+            }
+
+            .story-text {
+                font-size: 1.1rem;
+            }
+
+            .header-back {
+                font-size: 0.9rem;
+                padding: 7px 18px;
+            }
+        }
+
+        /* =============================================
+           RESPONSIVE — MOBILE (max 480px)
+        ============================================= */
+        @media (max-width: 480px) {
+            header {
+                padding: 28px 12px 16px;
+            }
+
+            .page-title {
+                font-size: 1.9rem;
+                letter-spacing: 1px;
+            }
+
+            .page-sub {
+                font-size: 0.88rem;
+                padding: 5px 16px;
+                letter-spacing: 1px;
+            }
+
+            .page-crown {
+                font-size: 2.8rem;
+            }
+
+            .emot-header {
+                font-size: 1.6rem;
+                gap: 6px;
+            }
+
+            .divider {
+                font-size: 1.4rem;
+                letter-spacing: 4px;
+            }
+
+            .heart-ribbon {
+                font-size: 1.1rem;
+                letter-spacing: 2px;
+                margin-bottom: 20px;
+            }
+
+            .quotes-grid {
+                grid-template-columns: 1fr;
+                padding: 0 12px 50px;
+                gap: 14px;
+            }
+
+            .q-card {
+                padding: 20px 16px 18px;
+                border-radius: 22px;
+            }
+
+            .q-emoji {
+                font-size: 2.2rem;
+                margin-bottom: 8px;
+            }
+
+            .q-card.special {
+                padding: 26px 18px;
+            }
+
+            .q-card.special .q-emoji {
+                font-size: 3rem;
+            }
+
+            .q-card.special .q-text {
+                font-size: 1.05rem;
+                line-height: 1.7;
+            }
+
+            .q-text {
+                font-size: 0.97rem;
+                line-height: 1.65;
+            }
+
+            .q-footer {
+                font-size: 0.82rem;
+            }
+
+            .q-number {
+                font-size: 1.8rem;
+            }
+
+            /* story box mobile */
+            .q-card.story-box {
+                padding: 22px 16px;
+            }
+
+            .story-title {
+                font-size: 1.6rem;
+            }
+
+            .story-crown {
+                font-size: 2.2rem;
+            }
+
+            .story-emots {
+                font-size: 1.5rem;
+                gap: 8px;
+            }
+
+            .story-text {
+                font-size: 1rem;
+                line-height: 1.75;
+            }
+
+            .story-drop {
+                font-size: 2.8rem;
+            }
+
+            .story-placeholder {
+                font-size: 0.95rem;
+                padding: 12px 16px;
+            }
+
+            /* floating hearts smaller */
+            .fheart {
+                font-size: 1.4rem;
+            }
+
+            /* footer */
+            footer {
+                padding: 16px 12px 40px;
+            }
+
+            .footer-heart {
+                font-size: 0.88rem;
+                padding: 8px 20px;
+                letter-spacing: 1px;
+            }
+
+            .header-back {
+                font-size: 0.82rem;
+                padding: 6px 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ===== STORY BOX ===== */
+        .q-card.story-box {
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.78);
+            border: none;
+            border-radius: 36px;
+            padding: 36px 36px 32px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 12px 48px rgba(220, 60, 120, 0.12), 0 2px 0 rgba(255, 255, 255, 0.9) inset;
+            outline: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        /* gradient border via pseudo */
+        .q-card.story-box::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 38px;
+            background: linear-gradient(135deg, #ff6faa, #c55fe8, #ffb3d1, #ff6faa);
+            background-size: 300% 300%;
+            animation: gradientBorder 4s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientBorder {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .story-header {
+            margin-bottom: 8px;
+        }
+
+        .story-crown {
+            font-size: 2.8rem;
+            display: block;
+            animation: crownFloat 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 4px 12px rgba(220, 60, 120, 0.3));
+        }
+
+        @keyframes crownFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-4deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(4deg);
+            }
+        }
+
+        .story-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #e8357a 0%, #ff6faa 50%, #c55fe8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 6px;
+        }
+
+        .story-emots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            margin-top: 8px;
+        }
+
+        .story-emots span {
+            display: inline-block;
+            animation: emoteIndividual 0.9s ease-in-out infinite;
+        }
+
+        .story-emots span:nth-child(1) {
+            animation-delay: 0.0s;
+        }
+
+        .story-emots span:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .story-emots span:nth-child(3) {
+            animation-delay: 0.30s;
+        }
+
+        .story-emots span:nth-child(4) {
+            animation-delay: 0.45s;
+        }
+
+        .story-emots span:nth-child(5) {
+            animation-delay: 0.60s;
+        }
+
+        @keyframes emoteIndividual {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-7px) scale(1.2);
+            }
+        }
+
+        .story-divider {
+            font-size: 1.4rem;
+            color: #ff6faa;
+            letter-spacing: 6px;
+            margin: 14px 0 18px;
+            opacity: 0.7;
+        }
+
+        .story-content {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .story-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #5a2040;
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .story-drop {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            line-height: 1;
+            float: left;
+            margin: 4px 10px 0 0;
+            background: linear-gradient(135deg, #e8357a, #c55fe8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .story-placeholder {
+            font-size: 1.05rem;
+            color: #c45080;
+            font-style: italic;
+            font-weight: 600;
+            background: rgba(255, 179, 209, 0.2);
+            border: 1.5px dashed #ffb3d1;
+            border-radius: 16px;
+            padding: 14px 20px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .story-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #c45080;
+            letter-spacing: 1px;
+        }
+
+        /* ===== END STORY BOX ===== */
+    </style>
+</head>
+
+<body>
+
+    <!-- floating hearts bg -->
+    <div class="fheart" style="left:5%;  animation-duration:6s;  animation-delay:0s;">💗</div>
+    <div class="fheart" style="left:18%; animation-duration:7s;  animation-delay:1s;   font-size:1.4rem;">💕</div>
+    <div class="fheart" style="left:32%; animation-duration:5s;  animation-delay:2s;   font-size:1.6rem;">🌸</div>
+    <div class="fheart" style="left:50%; animation-duration:8s;  animation-delay:0.5s;">💖</div>
+    <div class="fheart" style="left:65%; animation-duration:6.5s;animation-delay:3s;   font-size:1.3rem;">✨</div>
+    <div class="fheart" style="left:78%; animation-duration:5.5s;animation-delay:1.5s;">💝</div>
+    <div class="fheart" style="left:90%; animation-duration:7.5s;animation-delay:2.5s; font-size:1.4rem;">🎀</div>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="header-back">← Balik ke Halaman Utama</a>
+        <span class="page-crown">👑</span>
+        <h1 class="page-title">Kata-kata Buat Asya</h1>
+        <p class="page-sub">💌 dengan sepenuh hatikuuu untuk muu 💌</p>
+        <div class="emot-header">
+            <span>😍</span><span>🥰</span><span>💖</span>
+            <span>🌸</span><span>✨</span><span>🎀</span>
+        </div>
+    </header>
+
+    <div class="divider">· · ♡ · ·</div>
+    <div class="heart-ribbon">
+        💗&nbsp;&nbsp;💕&nbsp;&nbsp;💖&nbsp;&nbsp;💗&nbsp;&nbsp;💕&nbsp;&nbsp;💖&nbsp;&nbsp;💗&nbsp;&nbsp;💕&nbsp;&nbsp;💖
+    </div>
+
+    <!-- QUOTES GRID -->
+    <div class="quotes-grid">
+
+        <!-- Opening Special -->
+        <div class="q-card special">
+            <span class="q-emoji">💌</span>
+            <p class="q-text">
+                ku kira kesandung batu,<br />
+                ternyata kesandung <span class="hl">senyuman manis mu</span> 😳<br />
+                aduuhaaii <span class="hl">selebewwwwww</span> 🥴💖✨
+            </p>
+            <div class="q-footer center">
+                <span class="dot"></span> Untuk Bubub Asya tercinta <span class="dot"></span>
+            </div>
+        </div>
+
+        <!-- 01 -->
+        <div class="q-card pink">
+            <span class="q-number">01</span>
+            <span class="q-emoji">🌸</span>
+            <p class="q-text">
+                Setiap pagi yang kamu jalani itu indah, karena kamu yang menjalaninya.
+                Semangat terus ya, <span class="hl">Bubub Asya! 💪</span>
+            </p>
+            <div class="q-footer"><span class="dot"></span> setiap hari ada kamu</div>
+        </div>
+
+        <!-- 02 -->
+        <div class="q-card purple">
+            <span class="q-number">02</span>
+            <span class="q-emoji">🥰</span>
+            <p class="q-text">
+                Kamu bukan cuma cantik di luar, tapi juga cantik di dalam hati.
+                Itu yang paling bikin <span class="hl">susah move on</span> dari kamu. 🌷
+            </p>
+            <div class="q-footer"><span class="dot"></span> jujur dari hati</div>
+        </div>
+
+        <!-- 03 -->
+        <div class="q-card peach">
+            <span class="q-number">03</span>
+            <span class="q-emoji">☀️</span>
+            <p class="q-text">
+                Jogingnya rajin banget! Nah, segitu semangatnya my bububbbb,
+                aku juga mau <span class="hl">semangat buat kamu</span> setiap harinya. 🏃‍♀️💨
+            </p>
+            <div class="q-footer"><span class="dot"></span> ikut semangat sama kamu</div>
+        </div>
+
+        <!-- STORY BOX -->
+        <div class="q-card story-box">
+        </div>
+
+        <!-- Closing Special -->
+        <div class="q-card special">
+            <span class="q-emoji">💖</span>
+            <p class="q-text">
+                tau gag sihhh <span class="hl">senggg</span> wkwk kok sengg sihh kwkwkwkw bubbb tau gag sih bubbb
+                😭<br /><br />
+                kamu tuhhh <span class="hl">cantiikk bangetttt</span> tauukk.. cantik, baik, sholehah,<br />
+                pokoknya kamu <span class="hl">my type bangett</span> dehhhh xixixiiiiiiii 🥰<br /><br />
+                pokok nya <span class="hl">cintaaah bangett</span> dehhh sama kamuuuhhhhhh.<br />
+                kalau mau DM <span class="hl">DM ajaaah</span> aku selalu nunggu kamu dm xixixiiiii 📩<br /><br />
+                <span class="hl">your my fav notification</span> xixixiiiii 🔔💕<br /><br />
+                <span class="hl">lovee youuuuuukkkk bubbbbbbssssss</span> 💖🌸✨
+            </p>
+            <div class="q-footer center">
+                <span class="dot"></span> 😍 Selalu, dengan cinta 😍 <span class="dot"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-heart">
+            💌 Dibuat dengan khusus <span class="hp">💖</span> untuk my bubub Asya tercintaahhhhh 💌
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const cards = document.querySelectorAll('.q-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => observer.observe(card));
+
+        // Initial reveal for cards already in view
+        setTimeout(() => {
+            cards.forEach((card, i) => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    setTimeout(() => card.classList.add('revealed'), i * 80);
+                }
+            });
+        }, 150);
+    </script>
+
+</body>
+
+</html>
